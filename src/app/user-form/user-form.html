@@ -1,0 +1,52 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4" style="max-width: 500px; margin: auto;">
+    <h2 class="text-center mb-4 text-primary">User Registration</h2>
+
+    <!-- Success Message -->
+    <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage">
+      {{ successMessage }}
+      <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+    </div>
+
+    <!-- Error Message -->
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage">
+      {{ errorMessage }}
+      <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+    </div>
+
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+      <!-- Name Field -->
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control"
+               name="fullName" [(ngModel)]="user.fullName"
+               #fullName="ngModel" required minlength="3">
+        <!-- Validation messages -->
+        <div class="text-danger mt-1" *ngIf="fullName.invalid && (fullName.dirty || fullName.touched)">
+          <small *ngIf="fullName.errors?.['required']">Name is required.</small>
+          <small *ngIf="fullName.errors?.['minlength']">Minimum 3 characters required.</small>
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control"
+               name="email" [(ngModel)]="user.email"
+               #email="ngModel" required email>
+        <!-- Validation messages -->
+        <div class="text-danger mt-1" *ngIf="email.invalid && (email.dirty || email.touched)">
+          <small *ngIf="email.errors?.['required']">Email is required.</small>
+          <small *ngIf="email.errors?.['email']">Enter a valid email address.</small>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button class="btn btn-primary w-100"
+              type="submit"
+              [disabled]="userForm.invalid || isLoading">
+        {{ isLoading ? 'Registering...' : 'Submit' }}
+      </button>
+    </form>
+  </div>
+</div>
